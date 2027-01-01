@@ -424,7 +424,7 @@ final class ServerRequestContext
     {
         $geo = $this->queryParams['geo'] ?? '';
         // Basic geo validation
-        if (!preg_match('/^[A-Za-z0-9-]+$/', $geo)) {
+        if (!is_string($geo) || !preg_match('/^[A-Za-z0-9-]+$/', $geo)) {
             return '';
         }
         return $geo;
@@ -434,7 +434,7 @@ final class ServerRequestContext
     {
         $tagId = $this->queryParams['id'] ?? '';
         // Validate tagId
-        if (!preg_match('/^[A-Za-z0-9-]+$/', $tagId)) {
+        if (!is_string($tagId) || !preg_match('/^[A-Za-z0-9-]+$/', $tagId)) {
             return '';
         }
         return $tagId;
@@ -443,6 +443,9 @@ final class ServerRequestContext
     public function getDestination()
     {
         $path = $this->queryParams['s'] ?? '';
+        if (!is_string($path)) {
+            return '';
+        }
         // When measurement path is present it might accidentally pass an empty
         // path character depending on how the url rules are processed so as a
         // safety when path is empty we should assume that it is a request to
@@ -467,7 +470,8 @@ final class ServerRequestContext
     /**Get the measurement path query parameter from the request.  */
     public function getMeasurementPath()
     {
-        return $this->queryParams['mpath'] ?? '';
+        $mpath = $this->queryParams['mpath'] ?? '';
+        return is_string($mpath) ? $mpath : '';
     }
 }
 }
