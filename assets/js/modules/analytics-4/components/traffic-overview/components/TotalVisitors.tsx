@@ -106,6 +106,7 @@ const TotalVisitors: FC< TotalVisitorsProps > = ( {
 							<ChangeBadge
 								previousValue={ previousValue }
 								currentValue={ currentValue }
+								zeroChangeLabel={ __( 'No change', 'google-site-kit' ) }
 							/>
 							<P
 								size={ SIZE_SMALL }
