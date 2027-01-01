@@ -59,7 +59,7 @@ function PreviewBlock( {
 			[ BREAKPOINT_SMALL ]: smallHeight,
 			[ BREAKPOINT_TABLET ]: tabletHeight,
 			[ BREAKPOINT_DESKTOP ]: desktopHeight,
-			[ BREAKPOINT_XLARGE ]: desktopWidth,
+			[ BREAKPOINT_XLARGE ]: desktopHeight,
 		},
 	};
 
